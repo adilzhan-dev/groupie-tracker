@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Artist</title>
+    </head>
+    <body>
+        {{ range . }}
+        <a href="/artist/{{ .Id }}">{{ .Name }}</a>
+        <img src="{{ .Image }}">
+        {{ end }}
+    </body>
+</html>

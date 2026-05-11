@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Artist</title>
+    </head>
+    <body>
+        <img src="{{ .Artist.Image }}" alt="Фото">
+        <p>{{ .Artist.Name }}</p>
+        {{ range .Artist.Members }}
+        <a>{{ . }}</a>
+        {{ end }}
+        <p>{{ .Artist.CreationDate }}</p>
+        <p>{{ .Artist.FirstAlbum }}</p>
+        {{ range $location, $dates := .Relation.DatesLocation }}
+            {{ $location }}
+            {{ range $dates }}
+                {{ . }}
+                {{ end }}
+        {{ end }}
+    </body>
+</html>
