@@ -52,7 +52,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Not Found", http.StatusNotFound)
 		return
 	}
-	
+
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
@@ -116,7 +116,6 @@ func fetchArtists() ([]Artist, error) {
 	if err != nil {
 		return nil, err
 	}
-	
 
 	var artists []Artist
 	if err := json.Unmarshal(byt, &artists); err != nil {
